@@ -1,0 +1,1 @@
+{"description":"Conservative major-pair forex paper bot for the make.fun predicted-forex-week-01 race","engines":{"node":">=22"},"license":"MIT","name":"harbor-forex-predicted","private":true,"scripts":{"bind":"node bind.mjs","bot":"node bot.mjs","close":"BOT_MODE=close node bot.mjs"},"type":"module","version":"1.0.0"}
