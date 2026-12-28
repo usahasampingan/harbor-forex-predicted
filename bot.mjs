@@ -124,7 +124,16 @@ async function place(state, pair, side, qty, effect, step) {
     saveState(state);
     return order;
   }
-  const answer = await api("/v1/orders", { method: "POST", body: JSON.stringify(order) });
+  let answer;
+  try {
+    answer = await api("/v1/orders", { method: "POST", body: JSON.stringify(order) });
+  } catch (e) {
+    // Venue refusal (e.g. FX triangular-arb consistency) must not kill
+    // the run: record the spent tag, save, let other pairs proceed.
+    saveState(state);
+    console.log("refused", order.client_order_id, pair.symbol, e.message);
+    return null;
+  }
   state.orders += 1;
   saveState(state); // tag counter durable before the next pair is touched
   console.log("order", order.client_order_id, side, order.qty, pair.symbol, effect,
